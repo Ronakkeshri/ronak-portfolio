@@ -10,7 +10,7 @@ const EXPERIENCES = [
     date: "2023 - 2027",
     description:
       "Currently pursuing Computer Science Engineering while building full-stack web applications, strengthening problem-solving skills, and continuously exploring modern web technologies.",
-    skills: ["Java", "C", "DSA", "Web Development", "And still learning many more things....."]
+    skills: ["Java", "C", "DSA", "Web Development", "Actively learning system design, backend scalability, and advanced web engineering."]
   },
   {
     title: "Smart India Hackathon 2024",

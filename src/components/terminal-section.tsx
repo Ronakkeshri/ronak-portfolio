@@ -1,16 +1,31 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
+import { useRef, useState, useEffect } from "react";
 
 export function TerminalSection() {
+    const ref = useRef(null);
+    const isInView = useInView(ref, {
+        amount: 0.4,
+    });
+
+    const [animationKey, setAnimationKey] = useState(0);
+
+    useEffect(() => {
+        if (isInView) {
+            setAnimationKey((prev) => prev + 1);
+        }
+    }, [isInView]);
+
     return (
         <section className="py-20 px-6 md:px-12">
             <div className="max-w-5xl mx-auto">
                 <motion.div
+                    ref={ref}
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: false }}
                     transition={{ duration: 0.6 }}
                     className="rounded-2xl border border-blue-500/20 bg-black/60 backdrop-blur-xl shadow-[0_0_40px_rgba(59,130,246,0.08)] overflow-hidden"
                 >
@@ -26,33 +41,36 @@ export function TerminalSection() {
 
                     {/* Body */}
                     <div className="p-6 md:p-8 font-mono text-sm md:text-base text-blue-400 leading-8 min-h-[280px]">
-                        <TypeAnimation
-                            sequence={[
-                                "$ whoami → Ronak Kumar Keshri",
-                                800,
+                        {isInView && (
+                            <TypeAnimation
+                                key={animationKey}
+                                sequence={[
+                                    "$ whoami → Ronak Kumar Keshri",
+                                    800,
 
-                                "$ whoami → Ronak Kumar Keshri\n$ role → Full Stack Web Developer",
-                                800,
+                                    "$ whoami → Ronak Kumar Keshri\n$ role → Full Stack Web Developer",
+                                    800,
 
-                                "$ whoami → Ronak Kumar Keshri\n$ role → Full Stack Web Developer\n$ college → Asansol Engineering College",
-                                800,
+                                    "$ whoami → Ronak Kumar Keshri\n$ role → Full Stack Web Developer\n$ college → Asansol Engineering College",
+                                    800,
 
-                                "$ whoami → Ronak Kumar Keshri\n$ role → Full Stack Web Developer\n$ college → Asansol Engineering College\n$ current_focus → Building scalable full-stack applications",
-                                800,
+                                    "$ whoami → Ronak Kumar Keshri\n$ role → Full Stack Web Developer\n$ college → Asansol Engineering College\n$ current_focus → Building scalable full-stack applications",
+                                    800,
 
-                                "$ whoami → Ronak Kumar Keshri\n$ role → Full Stack Web Developer\n$ college → Asansol Engineering College\n$ current_focus → Building scalable full-stack applications\n$ problem_solving → DSA + real-world project building",
-                                800,
+                                    "$ whoami → Ronak Kumar Keshri\n$ role → Full Stack Web Developer\n$ college → Asansol Engineering College\n$ current_focus → Building scalable full-stack applications\n$ problem_solving → DSA + real-world project building",
+                                    800,
 
-                                "$ whoami → Ronak Kumar Keshri\n$ role → Full Stack Web Developer\n$ college → Asansol Engineering College\n$ current_focus → Building scalable full-stack applications\n$ problem_solving → DSA + real-world project building\n$ status → Open to internships & collaborations",
-                            ]}
-                            speed={65}
-                            repeat={0}
-                            cursor={true}
-                            style={{
-                                whiteSpace: "pre-line",
-                                display: "block",
-                            }}
-                        />
+                                    "$ whoami → Ronak Kumar Keshri\n$ role → Full Stack Web Developer\n$ college → Asansol Engineering College\n$ current_focus → Building scalable full-stack applications\n$ problem_solving → DSA + real-world project building\n$ status → Open to internships & collaborations",
+                                ]}
+                                speed={65}
+                                repeat={0}
+                                cursor={true}
+                                style={{
+                                    whiteSpace: "pre-line",
+                                    display: "block",
+                                }}
+                            />
+                        )}
                     </div>
                 </motion.div>
             </div>
